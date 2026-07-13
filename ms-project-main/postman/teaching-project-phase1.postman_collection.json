@@ -1,0 +1,279 @@
+{
+  "info": {
+    "_postman_id": "7c0d90aa-2878-4cf6-a8c7-f6c5d672d001",
+    "name": "Teaching Project Phase 1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman collection for the phase 1 Spring Boot APIs: cliente-service and order-service."
+  },
+  "item": [
+    {
+      "name": "Cliente Service",
+      "item": [
+        {
+          "name": "Create Cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombres\": \"Carito Mendoza\",\n  \"email\": \"carito.mendoza@example.com\",\n  \"dni\": \"45892013\"\n}"
+            },
+            "url": {
+              "raw": "{{clienteServiceUrl}}/api/cliente",
+              "host": [
+                "{{clienteServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "cliente"
+              ]
+            },
+            "description": "Creates a new cliente in cliente-service."
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Clientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{clienteServiceUrl}}/api/cliente",
+              "host": [
+                "{{clienteServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "cliente"
+              ]
+            },
+            "description": "Lists all clientes."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Cliente By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{clienteServiceUrl}}/api/cliente/{{clienteId}}",
+              "host": [
+                "{{clienteServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "cliente",
+                "{{clientetId}}"
+              ]
+            },
+            "description": "Gets a single cliente by id."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Usuario Service",
+      "item": [
+        {
+          "name": "Create Usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Carolina\",\n  \"email\": \"Car@gmail\",\n  \"username\": \"Carj\",\n  \"password\": \"car20255\"\n }"
+            },
+            "url": {
+              "raw": "{{userServiceUrl}}/api1/v1/users/register",
+              "host": [
+                "{{userServiceUrl}}"
+              ],
+              "path": [
+                "api1",
+                "v1",
+                "users",
+                "register"
+              ]
+            },
+            "description": "Creates nuevo usuario."
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{userServiceUrl}}/api1/v1/users",
+              "host": [
+                "{{userServiceUrl}}"
+              ],
+              "path": [
+                "api1",
+                "v1",
+                "users"
+                     ]
+            },
+            "description": "Lists all users."
+          },
+          "response": []
+        },
+        {
+          "name": "Get User By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{userServiceUrl}}/api1/v1/users/{{userId}}",
+              "host": [
+                "{{userServiceUrl}}"
+              ],
+              "path": [
+                "api1",
+                "v1",
+                "users",
+                "{{userId}}"
+              ]
+            },
+            "description": "Gets a single user by id."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Paquete Service",
+      "item": [
+        {
+          "name": "Create Sucursales",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Sucursal Central San Borja\",\n  \"direccion\": \"Av. Javier Prado Este 2465\",\n  \"departamento\": \"Lima\"\n }"
+            },
+            "url": {
+              "raw": "{{userServiceUrl}}/api/sucursales",
+              "host": [
+                "{{userServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "sucursales"
+                             ]
+            },
+            "description": "Create nuevo sucursal."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Paquete Integrada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigoRastreo\": \"TRACK-2026-XYZ\",\n  \"clienteRemitenteId\": \"9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d\",\n  \"clienteDestinatarioId\": \"5c9e4211-1a3b-4c2d-8e4f-7a1b2c3d4e5f\",\n  \"peso\": 5.50,\n  \"valorDeclarado\": 150.00,\n  \"tarifa\": 25.00,\n  \"sucursalOrigenId\": \"1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d\",\n  \"sucursalDestinoId\": \"7f6e5d4c-3b2a-1f0e-9d8c-7b6a5e4d3c2b\",\n \"estadoActual\": \"Registrado\"\n}"
+            },
+            "url": {
+              "raw": "{{paqueteServiceUrl}}/api/paquetes",
+              "host": [
+                "{{paqueteServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "paquetes"
+              ]
+            },
+            "description": "Registra un paquete ."
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar Paquetes por Sucursal",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{paqueteServiceUrl}}/api/v1/paquetes/sucursal/{{sucursalOrigenId}}?estado=REGISTRADO",
+              "host": [
+                "{{paqueteServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "paquetes",
+                "sucursal",
+                "{{sucursalOrigenId}}"
+              ],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "REGISTRADO"
+                }
+              ]
+            },
+            "description": "Busca paquetes filtrados por el ID de la sucursal y un estado opcional."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+   "variable": [
+    {
+      "key": "clienteServiceUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "userServiceUrl",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "paqueteServiceUrl",
+      "value": "http://localhost:8083"
+    },
+
+    {
+      "key": "clienteId",
+      "value": "1"
+    },
+    {
+      "key": "userId",
+      "value": "1"
+    },
+     {
+       "key": "sucursalOrigenId",
+       "value": "1"
+     },
+     {
+       "key": "sucursalDestinoId",
+       "value": "2"
+     }
+  ]
+}
+

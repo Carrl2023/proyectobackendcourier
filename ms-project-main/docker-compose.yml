@@ -1,0 +1,175 @@
+services:
+
+  # ── Databases ────────────────────────────────────────────────
+
+  postgres-cliente:
+    image: postgres:16
+    container_name: postgres-cliente
+    environment:
+      POSTGRES_DB: cliente_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - cliente-data:/var/lib/postgresql/data
+    networks:
+      - ms-network
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d cliente_db" ]
+      interval: 15s
+      timeout: 10s
+      retries: 6
+      start_period: 30s
+
+  postgres-usuario:
+    image: postgres:16
+    container_name: postgres-usuario
+    environment:
+      POSTGRES_DB: usuario_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5434:5432"
+    volumes:
+      - usuario-data:/var/lib/postgresql/data
+    networks:
+      - ms-network
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d usuario_db" ]
+      interval: 15s
+      timeout: 10s
+      retries: 6
+      start_period: 30s
+
+  postgres-paquete:
+    image: postgres:16
+    container_name: postgres-paquete
+    environment:
+      POSTGRES_DB: paquete_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5435:5432"
+    volumes:
+      - paquete-data:/var/lib/postgresql/data
+    networks:
+      - ms-network
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d paquete_db" ]
+      interval: 15s
+      timeout: 10s
+      retries: 6
+      start_period: 30s
+
+  # ── Application Services ─────────────────────────────────────
+
+  config-server:
+    build:
+      context: ./config-server
+    container_name: config-server
+    ports:
+      - "8888:8888"
+    environment:
+      SPRING_CLOUD_CONFIG_SERVER_NATIVE_SEARCH_LOCATIONS: file:/config-repo
+    volumes:
+      - ../ms-config-repo:/config-repo
+    networks:
+      - ms-network
+
+  cliente-service:
+    build:
+      context: ./cliente-service
+    container_name: cliente-service
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-cliente:5432/cliente_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      RENIEC_TOKEN: sk_15485.bPfoxHe4qvXN2N2pJHFQ1tGoSQ6DNgBf
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
+    depends_on:
+      postgres-cliente:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+      config-server:
+        condition: service_started
+    networks:
+      - ms-network
+  usuario-service:
+    build:
+      context: ./usuario-service
+    container_name: usuario-service
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-usuario:5432/usuario_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
+    depends_on:
+      postgres-usuario:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+      config-server:
+        condition: service_started
+    networks:
+      - ms-network
+
+  paquete-service:
+    build:
+      context: ./paquete-service
+    container_name: paquete-service
+    ports:
+      - "8083:8083"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-paquete:5432/paquete_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_CONFIG_IMPORT: optional:configserver:http://config-server:8888
+    depends_on:
+      postgres-paquete:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+      config-server:
+        condition: service_started
+    networks:
+      - ms-network
+
+  api-gateway:
+    build:
+      context: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      EUREKA-CLIENT-SERVICE-URL: http://eureka-server:8761/eureka
+    depends_on:
+      eureka-server:
+        condition: service_started
+    networks:
+      - ms-network
+
+  eureka-server:
+    build:
+      context: ./eureka-server
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    networks:
+      - ms-network
+
+volumes:
+  cliente-data:
+  usuario-data:
+  paquete-data:
+  ms-config-repo:
+    external: true
+
+networks:
+  ms-network:
+

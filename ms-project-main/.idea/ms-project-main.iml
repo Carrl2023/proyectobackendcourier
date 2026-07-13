@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="JAVA_MODULE" version="4">
+  <component name="NewModuleRootManager" inherit-compiler-output="true">
+    <exclude-output />
+    <content url="file://$MODULE_DIR$">
+      <sourceFolder url="file://$MODULE_DIR$/cliente-service/src/main" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/order-service/src/main" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/product-service/src/main" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/api-gateway/src/main" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/config-server/src/main" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/eureka-server/src/main" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/paquete-service/paquete-service/src/main" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/paquete-service/paquete-service/src/test" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/paquete-service/paquete-service" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/paquete-service/src/main" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/cliente-service1/src/main" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/usuario-service/src/main" isTestSource="false" />
+    </content>
+    <orderEntry type="inheritedJdk" />
+    <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="library" name="Maven: jakarta.persistence:jakarta.persistence-api:3.1.0" level="project" />
+  </component>
+</module>
